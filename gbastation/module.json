@@ -1,0 +1,51 @@
+{
+  "id": "snes9x",
+  "name": "Snes9x",
+  "nro": "woplay-snes9x.nro",
+  "settings": "../../config/cores/snes9x/settings.json",
+  "system_dir": "snes9x",
+  "is_libretro": true,
+  "achievements": false,
+  "systems": [
+    {
+      "slug": "snes",
+      "title": "Super Nintendo",
+      "short_title": "SNES",
+      "extensions": [
+        ".sfc",
+        ".smc",
+        ".fig",
+        ".swc",
+        ".bs",
+        ".st",
+        ".zip",
+        ".7z",
+        ".rar"
+      ],
+      "games_file": "snes.dat",
+      "retroachievements_id": 3,
+      "colors": {
+        "start": "E65FA0",
+        "end": "7A7AE6",
+        "start_dark": "A84473",
+        "end_dark": "5757A8"
+      }
+    }
+  ],
+  "version": "0.0.2",
+  "executables": {
+    "windows": "woplay-snes9x.exe"
+  },
+  "profileStorageVersion": 1,
+  "hostSessionVersion": 1,
+  "woplayDisplayConfig": true,
+  "stateExtensions": [
+    ".state",
+    ".state0",
+    ".state1",
+    ".state2",
+    ".state3",
+    ".state4",
+    ".state5"
+  ]
+}
