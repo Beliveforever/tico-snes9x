@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
         for path in sorted(args.installed.rglob("*")):
             if not path.is_file():
                 continue
-            target = "snes9x/" + path.relative_to(args.installed).as_posix()
+            target = manifest["id"] + "/" + path.relative_to(args.installed).as_posix()
             if path == args.installed / "module.json":
                 package.writestr(target, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
             else:

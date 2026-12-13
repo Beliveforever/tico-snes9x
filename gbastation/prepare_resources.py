@@ -4,7 +4,7 @@ import sys
 from copy import deepcopy
 from pathlib import Path
 
-nes, host, output = map(Path, sys.argv[1:])
+nes, host, output = map(Path, sys.argv[1:4])
 output.mkdir(parents=True, exist_ok=True)
 
 def read(path):
@@ -48,6 +48,20 @@ for name in ("rewind", "rapid_fire"):
     system.append(groups["settings_mgba_section_" + name])
 settings["tabs"].append(next(tab for tab in shared["tabs"] if tab["name"] == "settings_mgba_tab_game"))
 settings["choice_sets"] = {**shared["choice_sets"], **settings.get("choice_sets", {})}
+if sys.argv[4:5] == ["ON"]:
+    settings.update(core_id="snes9x2005", config_file="snes9x2005.jsonc")
+    for tab in settings["tabs"]:
+        for section in tab["sections"]:
+            section["options"] = [o for o in section["options"] if not o["key"].startswith("snes9x_")]
+        tab["sections"] = [s for s in tab["sections"] if s["options"] and s["title"] not in ("P3","P4","P5")]
+    def option(key, label, choices):
+        return dict(key="snes9x_2005_" + key, label=label, type="enum", default=choices[0],
+                    restart=True, choices=[dict(value=c, label=c) for c in choices])
+    tabs["settings_snes9x_tab_system"]["sections"].insert(0, dict(title="Snes9x 2005", options=[
+        option("region", "主机区域", ["auto", "NTSC", "PAL"]),
+        option("low_pass_filter", "低通滤波", ["disabled", "enabled"]),
+        option("reduce_sprite_flicker", "减少精灵闪烁", ["disabled", "enabled"]),
+    ]))
 write(output/"settings.json", settings)
 
 (output/"lang").mkdir(exist_ok=True)
