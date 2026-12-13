@@ -30,7 +30,7 @@
       }
     }
   ],
-  "version": "0.0.1",
+  "version": "0.0.2",
   "executables": {
     "linux": "woplay-snes9x2005",
     "macos": "woplay-snes9x2005",
