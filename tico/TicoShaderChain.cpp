@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <fstream>
 #include <cstring>
 
 #define CHAIN_TAG "SHADER"
@@ -605,7 +606,15 @@ bool TicoShaderChain::LoadPreset(const std::string &path, std::string &error)
     }
     else
     {
-        if (!TicoSlang::LoadPreset(path, preset, error))
+        auto ext = path.substr(path.find_last_of('.')+1);
+        for(auto& ch:ext) if(ch>='A'&&ch<='Z')ch=char(ch-'A'+'a');
+        if (ext=="slang") {
+            std::ifstream file(path,std::ios::binary|std::ios::ate);
+            if(!file||file.tellg()<=0||file.tellg()>4*1024*1024){error="Invalid Slang source";return false;}
+            file.seekg(0);
+            std::string source((std::istreambuf_iterator<char>(file)),{});
+            if (!TicoSlang::PresetFromSource(path,source,preset,error))return false;
+        } else if (!TicoSlang::LoadPreset(path, preset, error))
             return false;
         // An explicitly scaled last pass renders offscreen; RetroArch then
         // adds a stock pass so the image still reaches viewport size.

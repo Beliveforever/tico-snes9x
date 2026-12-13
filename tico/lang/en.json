@@ -58,6 +58,7 @@
     "settings_snes9x_display_size": "Size",
     "settings_snes9x_echo_buffer_hack": "Echo Buffer Hack",
     "settings_snes9x_fast_forward_hotkey": "Fast forward button",
+    "settings_snes9x_fast_forward_audio": "Audio during limited fast-forward",
     "settings_snes9x_fast_forward_mode": "Fast forward mode",
     "settings_snes9x_fast_forward_speed": "Fast forward speed",
     "settings_snes9x_fps_counter": "FPS counter",

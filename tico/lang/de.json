@@ -57,6 +57,7 @@
     "settings_snes9x_display_size": "Größe",
     "settings_snes9x_echo_buffer_hack": "Echo Buffer Hack (Unsafe, only enable for old addmusic hacks)",
     "settings_snes9x_fast_forward_hotkey": "Vorspul-Taste",
+    "settings_snes9x_fast_forward_audio": "Audio during limited fast-forward",
     "settings_snes9x_fast_forward_mode": "Vorspul-Modus",
     "settings_snes9x_fast_forward_speed": "Vorspul-Geschwindigkeit",
     "settings_snes9x_fps_counter": "FPS-Zähler",

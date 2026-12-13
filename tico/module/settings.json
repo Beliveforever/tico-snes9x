@@ -142,6 +142,16 @@
               ]
             },
             {
+              "key": "fast_forward_audio",
+              "label": "settings_snes9x_fast_forward_audio",
+              "type": "enum",
+              "default": "enabled",
+              "choices": [
+                {"label": "Off", "value": "disabled"},
+                {"label": "On", "value": "enabled"}
+              ]
+            },
+            {
               "key": "fast_forward_mode",
               "label": "settings_snes9x_fast_forward_mode",
               "type": "enum",

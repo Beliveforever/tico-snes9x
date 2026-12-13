@@ -57,6 +57,7 @@
     "settings_snes9x_display_size": "Размер",
     "settings_snes9x_echo_buffer_hack": "Echo Buffer Hack (Unsafe, only enable for old addmusic hacks)",
     "settings_snes9x_fast_forward_hotkey": "Кнопка перемотки",
+    "settings_snes9x_fast_forward_audio": "Audio during limited fast-forward",
     "settings_snes9x_fast_forward_mode": "Режим перемотки",
     "settings_snes9x_fast_forward_speed": "Скорость перемотки",
     "settings_snes9x_fps_counter": "Счётчик FPS",

@@ -31,7 +31,11 @@ namespace TicoVulkan
 
 /// Frames the CPU may record ahead of the GPU. Per-frame resources (staging
 /// buffers, uniform buffers, descriptor sets) are allocated this many times.
+#ifdef TICO_FRAME_SLOTS
+constexpr uint32_t kFramesInFlight = TICO_FRAME_SLOTS;
+#else
 constexpr uint32_t kFramesInFlight = 2;
+#endif
 
 struct Context
 {

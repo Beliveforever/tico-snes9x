@@ -329,6 +329,22 @@ bool Preprocess(const std::string &name, const std::string &text, ShaderSource &
         error = name + ": missing #version";
         return false;
     }
+#ifdef TICO_FIXED_QUAD_MVP
+    // The RF Switch path uses an unrotated unit quad. Specialize the standard
+    // Slang transform before hashing, avoiding a vertex-stage matrix fetch.
+    // Leave custom transforms and other members untouched.
+    for (size_t dot = 0; (dot = out.vertex.find(".MVP", dot)) != std::string::npos;) {
+        constexpr auto symbols = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
+        const size_t start = out.vertex.find_last_not_of(symbols, dot - 1) + 1;
+        size_t mul = out.vertex.find_first_not_of(" \t\r\n", dot + 4);
+        if (start < dot && (start == 0 || out.vertex[start - 1] != '.') &&
+            mul != std::string::npos && out.vertex[mul] == '*') {
+            constexpr auto mvp = "mat4(2,0,0,0, 0,2,0,0, 0,0,1,0, -1,-1,0,1)";
+            out.vertex.replace(start, dot + 4 - start, mvp);
+            dot = start + std::char_traits<char>::length(mvp);
+        } else dot += 4;
+    }
+#endif
     out.vertex = version + out.vertex;
     out.fragment = version + out.fragment;
     return true;
@@ -474,7 +490,9 @@ bool Reflect(const std::vector<uint32_t> &spirv, Reflection &r, std::string &err
 // SPIR-V cache: compiling a big preset takes seconds on the Switch's CPU.
 //------------------------------------------------------------------------------
 
-#ifdef __SWITCH__
+#ifdef TICO_SHADER_CACHE_DIR
+const char *kCacheDir = TICO_SHADER_CACHE_DIR;
+#elif defined(__SWITCH__)
 const char *kCacheDir = "sdmc:/tico/cache/shaders/";
 #else
 const char *kCacheDir = "cache/shaders/";
