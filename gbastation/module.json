@@ -32,13 +32,14 @@
       }
     }
   ],
-  "version": "1.1.7",
+  "version": "1.3.0",
   "executables": {
     "linux": "woplay-snes9x",
     "macos": "woplay-snes9x",
     "windows": "woplay-snes9x.exe"
   },
   "profileStorageVersion": 1,
+  "minimumFrontendVersion": "1.2.29",
   "storagePathsVersion": 1,
   "playSessionVersion": 1,
   "hostSessionVersion": 1,
