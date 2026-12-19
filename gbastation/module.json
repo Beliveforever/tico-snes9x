@@ -32,16 +32,17 @@
       }
     }
   ],
-  "version": "1.1.6",
+  "version": "1.1.7",
   "executables": {
     "linux": "woplay-snes9x",
     "macos": "woplay-snes9x",
     "windows": "woplay-snes9x.exe"
   },
   "profileStorageVersion": 1,
+  "storagePathsVersion": 1,
+  "playSessionVersion": 1,
   "hostSessionVersion": 1,
   "switchReturnVersion": 1,
-  "userStorageVersion": 1,
   "woplayDisplayConfig": true,
   "stateExtensions": [
     ".state",
